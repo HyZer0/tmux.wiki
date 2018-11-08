@@ -51,3 +51,16 @@ Shift + ペインを「クリック」
 ```
 Shift + ペインを「クリックし、調整」
 ```
+
+## マウス操作設定
+*  「~/.tmux.conf」 or 「/etc/tmux.conf」に以下を記述
+```
+#マウス操作有効化
+set-option -g mouse on
+
+# スクロールアップでコピーモードON
+bind-key -n WheelUpPane if-shell -F -t = "#{mouse_any_flag}" "send-keys -M" "if -Ft= '#{pane_in_mode}' 'send-keys -M' 'select-pane -t=; copy-mode -e; send-keys -M'"
+
+# 最後までスクロールダウンするとコピーモードOFF
+bind-key -n WheelDownPane select-pane -t= \; send-keys -M
+```
